@@ -1,0 +1,8 @@
+.venv/
+.build/
+__pycache__/
+*.py[cod]
+models/
+workspace/**
+!workspace/**/
+!workspace/**/.gitkeep

@@ -1,0 +1,65 @@
+workspace: workspace
+models: models
+source_language: en
+target_language: hi
+
+media:
+  ffmpeg: ffmpeg
+  ffprobe: ffprobe
+
+separation:
+  python: python3
+  model: htdemucs_ft
+  command:
+    - "{python}"
+    - -m
+    - demucs.separate
+    - -n
+    - "{model}"
+    - --two-stems=vocals
+    - --out
+    - "{output_dir}"
+    - "{input}"
+
+transcription:
+  backend: auto
+  apple_command:
+    - swift
+    - run
+    - --package-path
+    - "{config_dir}/native_helpers/apple_stt"
+    - --configuration
+    - release
+    - apple-stt
+    - --input
+    - "{input}"
+    - --output
+    - "{output}"
+  whisper_command: []
+
+translation:
+  # Optional IndicTrans2 adapter; it reads transcript_en.json and writes
+  # transcript_hi.json. Ollama then refines each translation for timing.
+  command: []
+  ollama_url: http://127.0.0.1:11434/api/generate
+  model: qwen2.5:7b
+
+tts:
+  # Configure an IndicF5-compatible local CLI using the placeholders documented
+  # in README.md. Commands are passed as argument arrays, never through a shell.
+  command: []
+  reference_min_seconds: 5
+  reference_max_seconds: 10
+
+audio_mix:
+  min_atempo: 0.85
+  max_atempo: 1.15
+  duck_threshold: 0.02
+  duck_ratio: 4
+  duck_attack_ms: 15
+  duck_release_ms: 250
+
+lipsync:
+  # Optional MuseTalk-compatible local CLI; see README.md.
+  command: []
+  subtitles: attach

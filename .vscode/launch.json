@@ -1,0 +1,24 @@
+{
+    "configurations": [
+        {
+            "type": "swift",
+            "request": "launch",
+            "args": [],
+            "cwd": "${workspaceFolder:Studio}/local-dub-engine/native_helpers/apple_stt",
+            "name": "Debug apple-stt (local-dub-engine/native_helpers/apple_stt)",
+            "target": "apple-stt",
+            "configuration": "debug",
+            "preLaunchTask": "swift: Build Debug apple-stt (local-dub-engine/native_helpers/apple_stt)"
+        },
+        {
+            "type": "swift",
+            "request": "launch",
+            "args": [],
+            "cwd": "${workspaceFolder:Studio}/local-dub-engine/native_helpers/apple_stt",
+            "name": "Release apple-stt (local-dub-engine/native_helpers/apple_stt)",
+            "target": "apple-stt",
+            "configuration": "release",
+            "preLaunchTask": "swift: Build Release apple-stt (local-dub-engine/native_helpers/apple_stt)"
+        }
+    ]
+}
